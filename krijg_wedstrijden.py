@@ -12,9 +12,18 @@ from datetime import timedelta
 import os
 import yaml
 
-def krijg_weddies(c, competitie, teams, API):
+def get_games(c, competition, teams, API):
+    """
+    Looks for matches of given teams and puts it in the Calendar object
+
+    Args:
+        c (_type_): _description_
+        competition (_type_): _description_
+        teams (_type_): _description_
+        API (_type_): _description_
+    """
     headers = { 'X-Auth-Token': API }
-    uri = f'https://api.football-data.org/v4/competitions/{competitie}/matches'
+    uri = f'https://api.football-data.org/v4/competitions/{competition}/matches'
     response = requests.get(uri, headers=headers)
     for match in response.json()['matches']:
         if match["status"] != "TIMED":
@@ -51,9 +60,9 @@ if __name__ == "__main__":
     else:
         c = Calendar()
     
-    for competitie in config["teams"]:
-        teams = config["teams"][competitie].split(",")
-        krijg_weddies(c, competitie, teams, config["settings"]["API"])
+    for competition in config["teams"]:
+        teams = config["teams"][competition].split(",")
+        get_games(c, competition, teams, config["settings"]["API"])
 
     with open(config["settings"]["ics_path"], "w") as fh:
         fh.writelines(c.serialize_iter())
