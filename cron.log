@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/yesse/Documents/Projecten/voetbal_kalender/krijg_wedstrijden.py", line 45, in <module>
+    with open("config.yaml", "r") as fh:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'config.yaml'

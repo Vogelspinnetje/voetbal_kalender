@@ -1,11 +1,19 @@
+'''
+Author: Yesse Monkou
+Date: 28/08/2025
+
+Description:
+This script retrieves certain matches from a the "football-data"-api and puts those matches in an Apple Calendar format. Through Dropbox it is possible to turn this calendar into a subscription-calendar. 
+'''
+
 import requests
 from ics import Calendar, Event
 from datetime import timedelta
 import os
 import yaml
 
-def krijg_weddies(c, competitie, teams):
-    headers = { 'X-Auth-Token': '31e338b23f14480a8c3259ad579eaa05' }
+def krijg_weddies(c, competitie, teams, API):
+    headers = { 'X-Auth-Token': API }
     uri = f'https://api.football-data.org/v4/competitions/{competitie}/matches'
     response = requests.get(uri, headers=headers)
     for match in response.json()['matches']:
@@ -15,7 +23,6 @@ def krijg_weddies(c, competitie, teams):
         if match["homeTeam"]["shortName"] not in teams and match["awayTeam"]["shortName"] not in teams:
             continue
 
-        # Unieke ID
         uid = str(match["id"])
 
         date = match['utcDate'][:-1].split('T')
@@ -46,7 +53,7 @@ if __name__ == "__main__":
     
     for competitie in config["teams"]:
         teams = config["teams"][competitie].split(",")
-        krijg_weddies(c, competitie, teams)
+        krijg_weddies(c, competitie, teams, config["settings"]["API"])
 
     with open(config["settings"]["ics_path"], "w") as fh:
         fh.writelines(c.serialize_iter())
