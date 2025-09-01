@@ -51,7 +51,7 @@ def get_games(c, competition, teams, API):
 
 
 if __name__ == "__main__":
-    with open("config.yaml", "r") as fh:
+    with open("/Users/yesse/Documents/Projecten/voetbal_kalender/config.yaml", "r") as fh:
         config = yaml.safe_load(fh)
     
     if os.path.exists(config["settings"]["ics_path"]):
